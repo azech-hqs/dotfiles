@@ -26,8 +26,24 @@ haunt.setup({
 
 -- Recommended keymaps, with a helpful prefix alias.
 -- annotations
+-- haunt prompts via vim.fn.input (cmdline), so ask through vim.ui.input instead
+-- to get the snacks.input floating prompt, then pass the text to annotate().
 vim.keymap.set("n", prefix .. "a", function()
-    haunt_api.annotate()
+    local file = vim.api.nvim_buf_get_name(0)
+    local line = vim.api.nvim_win_get_cursor(0)[1]
+    local default = ""
+    for _, bookmark in ipairs(haunt_api.get_bookmarks()) do
+        if bookmark.line == line and vim.fn.fnamemodify(bookmark.file, ":p") == file then
+            default = bookmark.note or ""
+            break
+        end
+    end
+
+    vim.ui.input({ prompt = "Annotation", default = default }, function(text)
+        if text and text ~= "" then
+            haunt_api.annotate(text)
+        end
+    end)
 end, { desc = "Annotate" })
 
 vim.keymap.set("n", prefix .. "t", function()
