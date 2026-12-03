@@ -5,7 +5,7 @@ require("zk").setup({
 })
 
 vim.keymap.set("n", "<leader>zn", function()
-    require("zk.commands").get("ZkNotes")()
+    require("zk.commands").get("ZkNotes")({ sort = { "created-" }, tags = { "NOT daily" } })
 end, { desc = "Open [Z]k [N]otes" })
 
 vim.keymap.set("n", "<leader>zl", function()
