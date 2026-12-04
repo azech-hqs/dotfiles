@@ -35,6 +35,13 @@ vim.opt.splitbelow = true       -- bool: Place new window below the current one
 vim.opt.updatetime = 250        -- int: Milliseconds after which swap file will be written
 vim.opt.timeoutlen = 400        -- int: Milliseconds to wait for mapped sequence to complete
 
+-- Folds (treesitter based; buffers without a parser simply have no folds)
+vim.opt.foldmethod = "expr"     -- str: Compute folds with 'foldexpr'
+vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"  -- str: Fold on treesitter folds.scm nodes
+vim.opt.foldtext = ""           -- str: Show the fold's first line with syntax highlighting
+vim.opt.foldlevelstart = 99     -- int: Open buffers with all folds open
+vim.opt.fillchars:append({ fold = " " })  -- Hide the trailing dots after the fold text
+
 -- Other
 vim.opt.undofile = true         -- bool: Whether to save undo history
 vim.opt.winborder = "rounded"   -- str: default border for all floating windows

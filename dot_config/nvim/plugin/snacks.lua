@@ -24,6 +24,19 @@ Snacks.setup({
     terminal = {},
 })
 
+-- bigfile turns off treesitter (and with it treesitter folds); keep indent-based folds for
+-- big JSON files. Registered after Snacks.setup so it runs after bigfile's own FileType hook.
+vim.api.nvim_create_autocmd("FileType", {
+    group = vim.api.nvim_create_augroup("bigfile-json-folds", { clear = true }),
+    pattern = "bigfile",
+    callback = function(ev)
+        local ft = vim.filetype.match({ filename = vim.api.nvim_buf_get_name(ev.buf) })
+        if ft == "json" or ft == "jsonc" then
+            require("core.json_folds").setup({ indent = true })
+        end
+    end,
+})
+
 vim.keymap.set("n", "<leader>tt", function()
     Snacks.terminal.open()
     vim.api.nvim_win_set_height(0, 15)
