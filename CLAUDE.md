@@ -59,7 +59,7 @@ Modular config lives in `dot_config/zsh/`, loaded in numeric order:
 → `30-keymaps.zsh`. Ordering matters: e.g. `10-zoxide.zsh` must precede
 `20-aliases.zsh` because the `cd='z'` alias is guarded on `z` already existing.
 
-The `10-*.zsh` files are a **stopgap** for tool PATH/init lines (pnpm, zoxide, fzf,
+The `10-*.zsh` files are a **stopgap** for tool PATH/init lines (fnm, pnpm, zoxide, fzf,
 opencode, uv) destined for a future provisioning repo (ansible); each is guarded
 (`command -v …` / file-exists) so a missing tool never errors shell startup. Because
 `dot_config/zsh/` is **not** `exact_`, provisioning may drop further `*.zsh` files
